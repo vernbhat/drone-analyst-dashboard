@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drone Security Analyst Agent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="3.2" fill="currentColor"/><path d="M16 4v6M16 22v6M4 16h6M22 16h6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".45"/></svg>
+    <div><h1>Drone Security Analyst</h1><p id="propline"></p></div>
+  </div>
+  <nav class="seg" id="datasetSeg" aria-label="Dataset"></nav>
+</header>
+
+<section class="kpis" id="kpis" aria-label="Key numbers"></section>
+
+<nav class="tabs" id="tabs" role="tablist">
+  <button role="tab" data-tab="replay" aria-selected="true">Live replay</button>
+  <button role="tab" data-tab="index">Frame index</button>
+  <button role="tab" data-tab="ask">Ask the agent</button>
+  <button role="tab" data-tab="exp">Experiments</button>
+  <button role="tab" data-tab="about">How it works</button>
+</nav>
+
+<main>
+  <!-- ============ REPLAY ============ -->
+  <section id="tab-replay" class="tab">
+    <div class="card transport">
+      <div class="tp-row">
+        <button id="playBtn" class="btn primary" aria-label="Play or pause">Play</button>
+        <select id="speedSel" aria-label="Replay speed"></select>
+        <div class="clock" id="clock">00:00</div>
+        <div class="legend">
+          <span class="sev critical">Critical</span><span class="sev high">High</span><span class="sev medium">Medium</span><span class="sev info">Info</span>
+        </div>
+      </div>
+      <div class="scrub">
+        <svg id="timeline" preserveAspectRatio="none" aria-label="Timeline of frames and alerts"></svg>
+        <input id="scrubber" type="range" min="0" max="1000" value="0" aria-label="Scrub through time">
+      </div>
+      <p class="hint" id="tlHint"></p>
+    </div>
+
+    <div class="grid3">
+      <div class="col">
+        <div class="card" id="mediaCard" hidden>
+          <h2>Real drone clip</h2>
+          <video id="vid" controls muted playsinline preload="auto" src="assets/clip.mp4"></video>
+          <p class="cap" id="vidCap"></p>
+          <p class="sum" id="vidSum"></p>
+        </div>
+        <div class="card">
+          <h2>Property map</h2>
+          <svg id="map" viewBox="0 0 300 330" aria-label="Property map showing drone position and objects"></svg>
+          <p class="hint" id="mapNote"></p><p class="hint">Dashed zones sit on the property boundary.</p>
+        </div>
+        <div class="card" id="frameCard"></div>
+      </div>
+
+      <div class="col">
+        <div class="card">
+          <h2>Alerts <span class="count" id="alertCount"></span></h2>
+          <div id="alerts" class="feed"></div>
+        </div>
+        <div class="card" id="scoreCard"></div>
+      </div>
+
+      <div class="col">
+        <div class="card">
+          <h2>Activity log <span class="count" id="logCount"></span></h2>
+          <div id="log" class="feed small"></div>
+        </div>
+        <div class="card">
+          <h2>Entity memory</h2>
+          <div class="tablewrap"><table id="entTable"></table></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ INDEX ============ -->
+  <section id="tab-index" class="tab" hidden>
+    <div class="card">
+      <h2>Query the frame index</h2>
+      <div class="filters">
+        <label>Object<input id="fObj" placeholder="truck, person, backpack"></label>
+        <label>Zone<select id="fZone"></select></label>
+        <label>From<input id="fFrom" type="time"></label>
+        <label>To<input id="fTo" type="time"></label>
+        <label>Text<input id="fText" placeholder="hoodie, sedan"></label>
+        <button class="btn" id="fClear">Clear</button>
+      </div>
+      <div class="chips" id="presets"></div>
+      <p class="hint" id="fSummary"></p>
+      <div class="tablewrap tall"><table id="idxTable"></table></div>
+    </div>
+  </section>
+
+  <!-- ============ ASK ============ -->
+  <section id="tab-ask" class="tab" hidden>
+    <div class="card">
+      <h2>Ask follow-up questions</h2>
+      <p class="hint">Questions run as queries on the index and entity memory. Every answer lists its evidence frames.</p>
+      <div class="chips" id="askChips"></div>
+      <form id="askForm" class="askform"><input id="askInput" placeholder="Ask about this video…" autocomplete="off"><button class="btn primary">Ask</button></form>
+      <div id="chat" class="chat"></div>
+    </div>
+  </section>
+
+  <!-- ============ EXPERIMENTS ============ -->
+  <section id="tab-exp" class="tab" hidden></section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="tab-about" class="tab" hidden></section>
+</main>
+<footer>Frames are text-simulated except the real clip tab. Real clip: VisDrone (Tianjin University, AISKYEYE), sequence uav0000099_02109_v, via the ReVA benchmark mirror; telemetry for it is synthetic.</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
